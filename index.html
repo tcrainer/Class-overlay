@@ -328,6 +328,11 @@ $("board").onclick = e => {
 
 const onKey = e => {
   if (view !== "play") return;
+  // Surface Pen top button: click = Win+F20, double-click = Win+F19, hold = Win+F18 (like PowerPoint)
+  // + presentation clickers (PageDown/PageUp)
+  const k = e.key || e.code;
+  if (["F20","F19","PageDown","MediaTrackNext"].includes(k)) { e.preventDefault(); down(); return; }
+  if (["F18","PageUp","MediaTrackPrevious"].includes(k))     { e.preventDefault(); up(); return; }
   if (["Space","Enter","ArrowDown","ArrowRight"].includes(e.code)) { e.preventDefault(); down(); }
   if (["ArrowUp","ArrowLeft"].includes(e.code)) { e.preventDefault(); up(); }
   if (["Minus","NumpadSubtract"].includes(e.code)) { e.preventDefault(); adjust(-1); }
